@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Find a home that feels like yours with Woodventures. Explore thoughtfully selected homes for sale and rent.">
+  <title>Woodventures — Find your place in the world</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #183c32;
+      --forest-deep: #102b24;
+      --sage: #e8eee8;
+      --cream: #f7f6f1;
+      --paper: #fffefa;
+      --ink: #1d2924;
+      --muted: #78817b;
+      --line: #e7e9e3;
+      --gold: #d3a66b;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar { height: 38px; display: flex; align-items: center; justify-content: center; background: var(--forest-deep); color: #e8eee8; font-size: 11px; letter-spacing: .12em; }
+    .topbar span { color: #e7bd87; margin: 0 7px; }
+    header { position: sticky; z-index: 20; top: 0; background: rgba(255,254,250,.96); border-bottom: 1px solid rgba(29,41,36,.07); backdrop-filter: blur(12px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--forest); font-size: 20px; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: #fff; font-family: var(--serif); font-size: 17px; letter-spacing: 0; }
+    .brand em { color: #b18451; font-style: normal; }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #56615b; font-size: 13px; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 18px; }
+    .phone-link { color: var(--forest); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+    .contact-card { padding: 21px; border: 1px solid rgba(255,255,255,.16); border-radius: 5px; background: rgba(255,255,255,.05); }
+    .contact-card h3 { margin: 0 0 6px; color: white; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .contact-number { display: inline-block; margin-bottom: 17px; color: rgba(255,255,255,.72); font-size: 12px; }
+    .contact-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .contact-buttons .button { min-height: 39px; padding: 0 12px; font-size: 10px; }
+    .whatsapp-button { background: #18875b; color: white; }
+    .whatsapp-button:hover { background: #126c48; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 21px; border: 1px solid transparent; border-radius: 4px; background: var(--forest); color: white; font-size: 12px; font-weight: 600; transition: background .2s, transform .2s; }
+    .button:hover { background: var(--forest-deep); transform: translateY(-1px); }
+    .button-outline { border-color: rgba(255,255,255,.55); background: transparent; }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+    .button-light { background: var(--paper); color: var(--forest); }
+    .button-light:hover { background: #e9eee7; }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--forest); font-size: 24px; }
+
+    .hero { position: relative; min-height: 610px; display: flex; align-items: center; overflow: hidden; background: #24352f; color: white; }
+    .hero::before { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(14,32,27,.76) 0%, rgba(14,32,27,.42) 48%, rgba(14,32,27,.08) 100%), url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85") center 52% / cover; }
+    .hero-inner { position: relative; z-index: 1; width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 82px 0 105px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #eac28e; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 1px; content: ""; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 650px; margin: 22px 0 18px; font-family: var(--serif); font-size: clamp(46px, 6vw, 76px); font-weight: 500; line-height: 1.07; letter-spacing: -.035em; }
+    .hero h1 em { color: #e5bf8d; font-weight: 500; }
+    .hero-copy { max-width: 430px; margin-bottom: 29px; color: rgba(255,255,255,.8); font-size: 14px; line-height: 1.8; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { position: absolute; right: 0; bottom: 56px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.86); font-size: 11px; }
+    .note-dot { width: 7px; height: 7px; border-radius: 50%; background: #c9dfa8; box-shadow: 0 0 0 4px rgba(201,223,168,.17); }
+
+    .search-panel { position: relative; z-index: 2; width: min(1000px, calc(100% - 48px)); margin: -44px auto 0; padding: 14px; border-radius: 7px; background: white; box-shadow: 0 18px 55px rgba(25,41,33,.12); }
+    .search-form { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr auto; align-items: end; gap: 9px; }
+    .field { min-width: 0; padding: 8px 13px; border-right: 1px solid var(--line); }
+    .field label { display: block; margin-bottom: 7px; color: #8a938c; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .field select, .field input { width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .search-button { min-height: 49px; padding: 0 22px; white-space: nowrap; }
+    .search-button svg { width: 15px; height: 15px; }
+
+    .section { padding: 98px 0; }
+    .section-soft { background: var(--cream); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .section-heading .eyebrow { color: #9c764a; }
+    .section-heading h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 45px); font-weight: 500; letter-spacing: -.03em; }
+    .section-heading p { max-width: 320px; margin-bottom: 3px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--forest); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .text-link span { font-size: 18px; transition: transform .2s; }
+    .text-link:hover span { transform: translateX(4px); }
+    .listing-meta { margin: -18px 0 22px; color: var(--muted); font-size: 12px; }
+    .listing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .property-card { overflow: hidden; border: 1px solid #eeefea; border-radius: 6px; background: #fff; transition: transform .25s, box-shadow .25s; }
+    .property-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(23,51,40,.1); }
+    .property-image { position: relative; height: 225px; overflow: hidden; background: #d9e0d8; }
+    .property-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s; }
+    .property-card:hover .property-image img { transform: scale(1.04); }
+    .badge { position: absolute; top: 14px; left: 14px; padding: 7px 10px; border-radius: 2px; background: white; color: var(--forest); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .favorite { position: absolute; top: 11px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #69736d; font-size: 18px; transition: color .2s, transform .2s; }
+    .favorite:hover { transform: scale(1.08); }
+    .favorite[aria-pressed="true"] { color: #bf5b51; }
+    .card-body { padding: 18px 19px 16px; }
+    .location { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; color: #828b84; font-size: 10px; }
+    .location svg { width: 13px; height: 13px; color: #a88457; }
+    .card-title { margin-bottom: 11px; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .features { display: flex; gap: 17px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #717a73; font-size: 10px; }
+    .features span { display: flex; align-items: center; gap: 5px; }
+    .features b { color: var(--ink); font-weight: 600; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; }
+    .price { color: var(--forest); font-size: 17px; font-weight: 700; }
+    .price small { color: #7e877f; font-size: 10px; font-weight: 400; }
+    .details-link { border: 0; background: none; color: var(--forest); font-size: 10px; font-weight: 700; }
+    .details-link:hover { text-decoration: underline; }
+    .empty-state { grid-column: 1 / -1; padding: 55px 20px; border: 1px dashed #cbd4cb; border-radius: 5px; color: var(--muted); text-align: center; line-height: 1.8; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--forest); font-family: var(--serif); font-size: 22px; font-weight: 500; }
+
+    .story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 75px; }
+    .story-photo { position: relative; min-height: 470px; }
+    .story-photo img { width: 86%; height: 420px; object-fit: cover; border-radius: 4px; }
+    .story-photo::after { position: absolute; right: 0; bottom: 0; width: 43%; height: 230px; border: 7px solid var(--cream); content: ""; background: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80") center / cover; }
+    .story-copy .eyebrow { color: #9c764a; }
+    .story-copy h2 { margin: 14px 0 18px; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); font-weight: 500; line-height: 1.18; letter-spacing: -.03em; }
+    .story-copy > p { max-width: 440px; margin-bottom: 25px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .stats { display: flex; gap: 32px; margin: 30px 0; padding-top: 22px; border-top: 1px solid #e3e5de; }
+    .stat strong { display: block; color: var(--forest); font-family: var(--serif); font-size: 28px; font-weight: 500; }
+    .stat span { color: var(--muted); font-size: 10px; }
+
+    .cta { position: relative; overflow: hidden; padding: 76px 0; background: var(--forest); color: white; }
+    .cta::after { position: absolute; top: -150px; right: -40px; width: 440px; height: 440px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; content: ""; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.025); }
+    .cta-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta .eyebrow { color: #dfb985; }
+    .cta h2 { max-width: 600px; margin: 13px 0 0; font-family: var(--serif); font-size: clamp(30px, 4vw, 43px); font-weight: 500; line-height: 1.2; }
+    .office-location { margin: 16px 0 0; color: rgba(255,255,255,.78); font-size: 12px; }
+    .office-location a { color: #e8c494; text-decoration: underline; text-underline-offset: 3px; }
+    .office-location a:hover { color: white; }
+
+    footer { padding: 54px 0 25px; background: #102b24; color: rgba(255,255,255,.76); }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; padding-bottom: 38px; }
+    .footer-brand { max-width: 280px; }
+    .footer-brand .brand { color: white; }
+    .footer-brand p { margin: 16px 0 0; color: rgba(255,255,255,.58); font-size: 11px; line-height: 1.8; }
+    .footer-links { display: flex; gap: 55px; }
+    .footer-column strong { display: block; margin-bottom: 14px; color: white; font-size: 11px; }
+    .footer-column a { display: block; margin: 10px 0; color: rgba(255,255,255,.62); font-size: 10px; }
+    .copyright { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.45); font-size: 9px; }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 17px; }
+      .phone-link { display: none; }
+      .hero { min-height: 570px; }
+      .search-form { grid-template-columns: repeat(2, 1fr); }
+      .field:nth-child(2) { border-right: 0; }
+      .search-button { grid-column: 1 / -1; }
+      .listing-grid { grid-template-columns: repeat(2, 1fr); }
+      .story { gap: 40px; }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 36px, 440px); }
+      .topbar { height: 34px; font-size: 9px; }
+      .nav { min-height: 66px; }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .menu-toggle { display: block; }
+      .nav-actions > .button { display: none; }
+      .nav-links { position: absolute; top: 66px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { min-height: 570px; align-items: flex-start; }
+      .hero::before { background-position: 58% center; }
+      .hero-inner { width: calc(100% - 40px); padding: 79px 0 92px; }
+      .hero h1 { max-width: 390px; margin-top: 18px; font-size: clamp(45px, 13vw, 62px); }
+      .hero-copy { max-width: 340px; font-size: 12px; }
+      .hero-note { right: 0; bottom: 27px; font-size: 9px; }
+      .hero-buttons .button { min-height: 43px; padding: 0 15px; font-size: 10px; }
+      .search-panel { width: calc(100% - 28px); margin-top: -26px; padding: 10px; }
+      .search-form { gap: 5px; }
+      .field { padding: 9px 8px; }
+      .field label { font-size: 8px; }
+      .field select, .field input { font-size: 11px; }
+      .section { padding: 68px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+      .section-heading p { max-width: 100%; }
+      .listing-grid { grid-template-columns: 1fr; gap: 16px; }
+      .property-image { height: 225px; }
+      .story { grid-template-columns: 1fr; gap: 20px; }
+      .story-photo { min-height: 350px; }
+      .story-photo img { width: 88%; height: 315px; }
+      .story-photo::after { width: 42%; height: 175px; border-width: 5px; }
+      .stats { gap: 25px; }
+      .stat strong { font-size: 25px; }
+      .cta { padding: 55px 0; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+      .footer-main { flex-direction: column; }
+      .footer-links { justify-content: space-between; gap: 18px; }
+      .copyright { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Thoughtfully chosen homes. <span>◆</span> A better way to find your place.</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Woodventures home"><span class="brand-mark">W</span><span>wood<em>ventures</em></span></a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#homes">Find a home</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="phone-link" href="tel:+254725882385">Call Alfred: 0725 882 385</a>
+        <a class="button" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <span class="eyebrow">A home for the way you live</span>
+        <h1>Find your place<br>in the <em>world.</em></h1>
+        <p class="hero-copy">The right home is more than an address. Explore thoughtful spaces, welcoming neighborhoods, and a fresh start that feels like you.</p>
+        <div class="hero-buttons">
+          <a class="button button-light" href="#homes">Explore homes <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#contact">Contact our team</a>
+        </div>
+        <div class="hero-note"><span class="note-dot"></span> A little more feeling. A lot more home.</div>
+      </div>
+    </section>
+
+    <div class="search-panel" id="search-panel" aria-label="Search for a home">
+      <form class="search-form" id="search-form">
+        <div class="field">
+          <label for="location-filter">Where</label>
+          <select id="location-filter" name="location">
+            <option value="Kwa Mindo, Kikuyu Constituency" selected>Kwa Mindo, Kikuyu Constituency</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="type-filter">Looking for</label>
+          <select id="type-filter" name="type">
+            <option value="">Any home</option>
+            <option value="For sale">For sale</option>
+            <option value="For rent">For rent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bed-filter">Bedrooms</label>
+          <select id="bed-filter" name="bedrooms">
+            <option value="">Any</option>
+            <option value="2">2+ bedrooms</option>
+            <option value="3">3+ bedrooms</option>
+            <option value="4">4+ bedrooms</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="keyword-filter">Keyword</label>
+          <input id="keyword-filter" name="keyword" type="search" placeholder="Garden, modern…">
+        </div>
+        <button class="button search-button" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          Search
+        </button>
+      </form>
+    </div>
+
+    <section class="section" id="homes">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">A good place to begin</span><h2>Homes with a little more heart.</h2></div>
+          <p>Every home is handpicked for its character, comfort, and the life you can make inside it.</p>
+        </div>
+        <p class="listing-meta" id="listing-count" aria-live="polite"></p>
+        <div class="listing-grid" id="listing-grid"></div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap">
+        <div class="cta-inner">
+          <div>
+            <span class="eyebrow">Your next chapter starts here</span>
+            <h2>Talk to our team. We’re here to help.</h2>
+            <p class="office-location">Find us in <a href="https://www.google.com/maps/search/?api=1&query=Kwa+Mindo%2C+Kikuyu+Constituency%2C+Kenya" target="_blank" rel="noopener noreferrer">Kwa Mindo, Kikuyu Constituency ↗</a></p>
+          </div>
+        </div>
+        <div class="contact-grid" aria-label="Call or WhatsApp our team">
+          <article class="contact-card">
+            <h3>Alfred</h3>
+            <a class="contact-number" href="tel:+254725882385">0725 882 385</a>
+            <div class="contact-buttons">
+              <a class="button button-light" href="tel:+254725882385">Call Alfred</a>
+              <a class="button whatsapp-button" href="https://wa.me/254725882385?text=Hello%20Alfred%2C%20I%27m%20interested%20in%20a%20home%20from%20Woodventures." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>Antonny</h3>
+            <a class="contact-number" href="tel:+254790866003">0790 866 003</a>
+            <div class="contact-buttons">
+              <a class="button button-light" href="tel:+254790866003">Call Antonny</a>
+              <a class="button whatsapp-button" href="https://wa.me/254790866003?text=Hello%20Antonny%2C%20I%27m%20interested%20in%20a%20home%20from%20Woodventures." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>Samuel</h3>
+            <a class="contact-number" href="tel:+254720212048">0720 212 048</a>
+            <div class="contact-buttons">
+              <a class="button button-light" href="tel:+254720212048">Call Samuel</a>
+              <a class="button whatsapp-button" href="https://wa.me/254720212048?text=Hello%20Samuel%2C%20I%27m%20interested%20in%20a%20home%20from%20Woodventures." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="brand-mark">W</span><span>wood<em>ventures</em></span></a>
+          <p>Helping you find a place to land, grow, and call your own. Thoughtful homes. Heartfelt beginnings.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column"><strong>Explore</strong><a href="#homes">Find a home</a><a href="#contact">Contact</a></div>
+          <div class="footer-column"><strong>Call our team</strong><a href="tel:+254725882385">Alfred · 0725 882 385</a><a href="tel:+254790866003">Antonny · 0790 866 003</a><a href="tel:+254720212048">Samuel · 0720 212 048</a></div>
+        </div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Woodventures. Made for finding home.</span><span>Kwa Mindo, Kikuyu Constituency, Kenya</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const homes = [];
+
+    const grid = document.getElementById("listing-grid");
+    const count = document.getElementById("listing-count");
+    const searchPanel = document.getElementById("search-panel");
+    const form = document.getElementById("search-form");
+    const locationFilter = document.getElementById("location-filter");
+    const typeFilter = document.getElementById("type-filter");
+    const bedFilter = document.getElementById("bed-filter");
+    const keywordFilter = document.getElementById("keyword-filter");
+    const formatNumber = new Intl.NumberFormat("en-KE");
+
+    function renderHomes() {
+      if (homes.length === 0) {
+        searchPanel.hidden = true;
+        count.textContent = "New homes in Kwa Mindo are coming soon.";
+        grid.innerHTML = '<div class="empty-state"><strong>We’re getting ready to add our homes.</strong>Check back soon, or <a class="text-link" href="https://wa.me/254725882385?text=Hello%20Alfred%2C%20please%20let%20me%20know%20when%20Woodventures%20homes%20in%20Kwa%20Mindo%20are%20available." target="_blank" rel="noopener noreferrer">message Alfred on WhatsApp <span aria-hidden="true">↗</span></a>.</div>';
+        return;
+      }
+
+      searchPanel.hidden = false;
+      const location = locationFilter.value;
+      const type = typeFilter.value;
+      const minBeds = Number(bedFilter.value || 0);
+      const keyword = keywordFilter.value.trim().toLowerCase();
+      const matches = homes.filter((home) => {
+        const searchable = `${home.name} ${home.location} ${home.tags}`.toLowerCase();
+        return (!location || home.location === location)
+          && (!type || home.type === type)
+          && home.beds >= minBeds
+          && (!keyword || searchable.includes(keyword));
+      });
+
+      count.textContent = `${matches.length} ${matches.length === 1 ? "home" : "homes"} to explore`;
+      if (!matches.length) {
+        grid.innerHTML = '<div class="empty-state"><strong>No homes found just yet.</strong>Try changing a filter or searching for a different keyword.</div>';
+        return;
+      }
+
+      grid.innerHTML = matches.map((home) => {
+        const imageUrl = `https://images.unsplash.com/${home.image}?auto=format&fit=crop&w=900&q=80`;
+        const message = encodeURIComponent(`Hello Alfred, I'm interested in ${home.name} in ${home.location}. Could you share more details?`);
+        return `
+          <article class="property-card">
+            <div class="property-image">
+              <img src="${imageUrl}" alt="${home.alt}" loading="lazy">
+              <span class="badge">${home.type}</span>
+              <button class="favorite" type="button" aria-label="Save ${home.name}" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>${home.location}, Kenya</div>
+              <h3 class="card-title">${home.name}</h3>
+              <div class="features"><span><b>${home.beds}</b> beds</span><span><b>${home.baths}</b> baths</span><span><b>${formatNumber.format(home.area)}</b> m²</span></div>
+              <div class="card-bottom"><div class="price">${home.price} <small>${home.suffix || ""}</small></div><a class="details-link" href="https://wa.me/254725882385?text=${message}" target="_blank" rel="noopener noreferrer" aria-label="Enquire about ${home.name} on WhatsApp">Enquire ↗</a></div>
+            </div>
+          </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".favorite").forEach((button) => {
+        button.addEventListener("click", () => {
+          const saved = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(saved));
+          button.textContent = saved ? "♥" : "♡";
+          button.setAttribute("aria-label", `${saved ? "Unsave" : "Save"} ${homes[matches[Array.from(grid.querySelectorAll(".favorite")).indexOf(button)] ? homes.indexOf(matches[Array.from(grid.querySelectorAll(".favorite")).indexOf(button)]) : 0].name}`);
+        });
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderHomes();
+      document.getElementById("homes").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll("#location-filter, #type-filter, #bed-filter").forEach((field) => {
+      field.addEventListener("change", renderHomes);
+    });
+    keywordFilter.addEventListener("input", renderHomes);
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.getElementById("primary-navigation");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      menuToggle.textContent = isOpen ? "☰" : "×";
+      navigation.classList.toggle("open", !isOpen);
+    });
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderHomes();
+  </script>
+</body>
+</html>
